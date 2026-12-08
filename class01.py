@@ -26,6 +26,7 @@ for col in req_col:
 df = df.dropna(subset=req_col)
 
 app = Dash(__name__)
+server = app.server
 
 max_price_val = int(df['price'].max())
 safe_upper_bound = min(2500, max(1000, max_price_val))
