@@ -1,6 +1,7 @@
 import pandas as pd
 import plotly.express as px
 from dash import Dash, html, dcc, Input, Output
+import os
 
 url = "https://raw.githubusercontent.com/Coding-with-Adam/Dash-by-Plotly/master/Other/Monterrey/airbnb.csv"
 
@@ -86,4 +87,8 @@ def update_scatter(min_nights, price_range):
     return fig, f"Properties shown: {len(filtered_df)}"
 
 if __name__ == '__main__':
-    app.run(debug=True)
+    app.run(
+        host='0.0.0.0',
+        port=int(os.environ.get('PORT', 8050)),
+        debug=False
+    )
